@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 11 Portal | CBSE</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Load Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Configuration and CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4f46e5', // Indigo-600
+                        secondary: '#ec4899', // Pink-500
+                        dark: '#1e293b', // Slate-800
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Notice scrolling animation */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        11
+                    </div>
+                    <span class="ml-3 font-bold text-xl tracking-tight text-slate-800">Class 11-A</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-slate-600 hover:text-primary font-medium transition-colors">Home</a>
+                    <a href="#notices" class="text-slate-600 hover:text-primary font-medium transition-colors">Notices</a>
+                    <a href="#timetable" class="text-slate-600 hover:text-primary font-medium transition-colors">Timetable</a>
+                    <a href="#resources" class="text-slate-600 hover:text-primary font-medium transition-colors">Resources</a>
+                    <a href="#gallery" class="text-slate-600 hover:text-primary font-medium transition-colors">Gallery</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-xl absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#home" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Home</a>
+                <a href="#notices" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Notices</a>
+                <a href="#timetable" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Timetable</a>
+                <a href="#resources" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Resources</a>
+                <a href="#gallery" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-24 pb-12 lg:pt-32 lg:pb-24 overflow-hidden min-h-[80vh] flex items-center">
+        <!-- Background decorations -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-primary/10 blur-3xl mix-blend-multiply pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-secondary/10 blur-3xl mix-blend-multiply pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-indigo-50 text-primary font-medium text-sm mb-6 border border-indigo-100 shadow-sm">
+                        <span class="flex h-2 w-2 rounded-full bg-primary mr-2"></span>
+                        Academic Year 2026-27
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-slate-900">
+                        Welcome to <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+                            CBSE Class 11
+                        </span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Your central hub for schedules, study materials, announcements, and class memories. Let's make this academic year amazing together!
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="#resources" class="px-8 py-3.5 rounded-full bg-primary hover:bg-indigo-700 text-white font-semibold transition-all shadow-lg hover:shadow-indigo-500/30 transform hover:-translate-y-1">
+                            <i class="fa-solid fa-book-open mr-2"></i> Study Materials
+                        </a>
+                        <a href="#notices" class="px-8 py-3.5 rounded-full bg-white text-slate-700 hover:text-primary font-semibold border border-slate-200 transition-all shadow-sm hover:shadow-md">
+                            <i class="fa-regular fa-bell mr-2"></i> Latest Updates
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden lg:block relative">
+                    <!-- Decorative image layout -->
+                    <div class="relative w-full aspect-square max-w-md mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-3xl transform rotate-3 scale-105"></div>
+                        <img src="https://placehold.co/600x600/4f46e5/ffffff?text=Class+11\nJourney" alt="Class Illustration" class="rounded-3xl shadow-2xl relative z-10 object-cover w-full h-full border-4 border-white">
+                        
+                        <!-- Floating badge -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl z-20 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xl">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Next Test</p>
+                                <p class="text-sm font-bold text-slate-800">Physics - Monday</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Notices Marquee -->
+    <div class="bg-primary text-white py-3 border-y border-indigo-700 shadow-inner">
+        <div class="max-w-7xl mx-auto flex items-center">
+            <div class="bg-indigo-800 px-4 py-1 rounded-md font-bold text-sm mr-4 z-10 shadow-sm shrink-0 uppercase tracking-wider flex items-center">
+                <i class="fa-solid fa-bolt text-yellow-300 mr-2"></i> Alerts
+            </div>
+            <div class="marquee flex-grow">
+                <div class="marquee-content font-medium">
+                    <span class="mx-4">📅 Submit Chemistry Lab Record by Friday</span> |
+                    <span class="mx-4">⚠️ Physics Unit Test on 25th May</span> |
+                    <span class="mx-4">⚽ Sports Day practice at 4:00 PM</span> |
+                    <span class="mx-4">📚 Bring English Flamingo text books tomorrow</span> |
+                    <span class="mx-4">💸 Term 1 Fee payment deadline approaching</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notice Board Section -->
+    <section id="notices" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Notice Board</h2>
+                <div class="w-20 h-1.5 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Notice Card 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Exam</div>
+                        <span class="text-slate-400 text-sm"><i class="fa-regular fa-clock mr-1"></i> 2 hrs ago</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-primary transition-colors">Mid-Term Syllabus Released</h3>
+                    <p class="text-slate-600 mb-4 line-clamp-3">The syllabus for the upcoming mid-term examinations for all science stream subjects has been finalized. Please check the resources section.</p>
+                    <button class="text-primary font-semibold text-sm hover:underline flex items-center">Read More <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></button>
+                </div>
+
+                <!-- Notice Card 2 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Project</div>
+                        <span class="text-slate-400 text-sm"><i class="fa-regular fa-clock mr-1"></i> Yesterday</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-primary transition-colors">Computer Science Project</h3>
+                    <p class="text-slate-600 mb-4 line-clamp-3">Groups for the final Python project have been assigned. Please coordinate with your team members and submit the proposal by next week.</p>
+                    <button class="text-primary font-semibold text-sm hover:underline flex items-center">Read More <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></button>
+                </div>
+
+                <!-- Notice Card 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Event</div>
+                        <span class="text-slate-400 text-sm"><i class="fa-regular fa-clock mr-1"></i> 3 days ago</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-primary transition-colors">Annual Cultural Fest</h3>
+                    <p class="text-slate-600 mb-4 line-clamp-3">Auditions for dance, music, and drama performances for the school annual fest will begin from Thursday in the auditorium.</p>
+                    <button class="text-primary font-semibold text-sm hover:underline flex items-center">Read More <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timetable Section -->
+    <section id="timetable" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Class Timetable</h2>
+                <div class="w-20 h-1.5 bg-secondary mx-auto rounded-full"></div>
+                <p class="text-slate-500 mt-4">Science Stream (Section A)</p>
+            </div>
+
+            <!-- Timetable container with horizontal scroll for mobile -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse min-w-[800px]">
+                        <thead>
+                            <tr class="bg-slate-800 text-white">
+                                <th class="p-4 font-semibold w-24 border-b-2 border-slate-900">Day / Time</th>
+                                <th class="p-4 font-semibold border-b-2 border-slate-900 border-l border-slate-700">08:00 - 08:45</th>
+                                <th class="p-4 font-semibold border-b-2 border-slate-900 border-l border-slate-700">08:45 - 09:30</th>
+                                <th class="p-4 font-semibold border-b-2 border-slate-900 border-l border-slate-700 bg-slate-700 text-center w-20">Break</th>
+                                <th class="p-4 font-semibold border-b-2 border-slate-900 border-l border-slate-700">10:00 - 10:45</th>
+                                <th class="p-4 font-semibold border-b-2 border-slate-900 border-l border-slate-700">10:45 - 11:30</th>
+                                <th class="p-4 font-semibold border-b-2 border-slate-900 border-l border-slate-700 bg-slate-700 text-center w-20">Lunch</th>
+                                <th class="p-4 font-semibold border-b-2 border-slate-900 border-l border-slate-700">12:15 - 01:00</th>
+                                <th class="p-4 font-semibold border-b-2 border-slate-900 border-l border-slate-700">01:00 - 01:45</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-700">
+                            <!-- Monday -->
+                            <tr class="border-b border-slate-200 hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-bold text-slate-900 bg-slate-100">Monday</td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-blue-600">Physics</span><br><span class="text-xs text-slate-400">Mr. Sharma</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-green-600">Chemistry</span><br><span class="text-xs text-slate-400">Mrs. Gupta</span></td>
+                                <td class="p-4 border-l border-slate-200 bg-slate-100 text-center text-slate-400 text-sm"><i class="fa-solid fa-mug-hot"></i></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-purple-600">Mathematics</span><br><span class="text-xs text-slate-400">Mr. Rao</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-orange-600">English</span><br><span class="text-xs text-slate-400">Ms. Iyer</span></td>
+                                <td class="p-4 border-l border-slate-200 bg-slate-100 text-center text-slate-400 text-sm"><i class="fa-solid fa-utensils"></i></td>
+                                <td class="p-4 border-l border-slate-200" colspan="2"><div class="bg-indigo-50 border border-indigo-100 rounded px-2 py-1 text-center"><span class="font-medium text-indigo-700">Physics Lab</span><br><span class="text-xs text-slate-500">Batch A</span></div></td>
+                            </tr>
+                            <!-- Tuesday -->
+                            <tr class="border-b border-slate-200 hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-bold text-slate-900 bg-slate-100">Tuesday</td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-purple-600">Mathematics</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-blue-600">Physics</span></td>
+                                <td class="p-4 border-l border-slate-200 bg-slate-100 text-center text-slate-400 text-sm"><i class="fa-solid fa-mug-hot"></i></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-teal-600">Computer Sc.</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-green-600">Chemistry</span></td>
+                                <td class="p-4 border-l border-slate-200 bg-slate-100 text-center text-slate-400 text-sm"><i class="fa-solid fa-utensils"></i></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-rose-600">P.E. / Sports</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-slate-600">Library</span></td>
+                            </tr>
+                            <!-- Wednesday -->
+                            <tr class="border-b border-slate-200 hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-bold text-slate-900 bg-slate-100">Wednesday</td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-green-600">Chemistry</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-teal-600">Computer Sc.</span></td>
+                                <td class="p-4 border-l border-slate-200 bg-slate-100 text-center text-slate-400 text-sm"><i class="fa-solid fa-mug-hot"></i></td>
+                                <td class="p-4 border-l border-slate-200" colspan="2"><div class="bg-green-50 border border-green-100 rounded px-2 py-1 text-center"><span class="font-medium text-green-700">Chemistry Lab</span><br><span class="text-xs text-slate-500">Batch A</span></div></td>
+                                <td class="p-4 border-l border-slate-200 bg-slate-100 text-center text-slate-400 text-sm"><i class="fa-solid fa-utensils"></i></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-orange-600">English</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-purple-600">Mathematics</span></td>
+                            </tr>
+                            <!-- Thursday -->
+                            <tr class="border-b border-slate-200 hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-bold text-slate-900 bg-slate-100">Thursday</td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-orange-600">English</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-purple-600">Mathematics</span></td>
+                                <td class="p-4 border-l border-slate-200 bg-slate-100 text-center text-slate-400 text-sm"><i class="fa-solid fa-mug-hot"></i></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-blue-600">Physics</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-green-600">Chemistry</span></td>
+                                <td class="p-4 border-l border-slate-200 bg-slate-100 text-center text-slate-400 text-sm"><i class="fa-solid fa-utensils"></i></td>
+                                <td class="p-4 border-l border-slate-200" colspan="2"><div class="bg-teal-50 border border-teal-100 rounded px-2 py-1 text-center"><span class="font-medium text-teal-700">Computer Lab</span><br><span class="text-xs text-slate-500">Batch A</span></div></td>
+                            </tr>
+                            <!-- Friday -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-bold text-slate-900 bg-slate-100">Friday</td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-teal-600">Computer Sc.</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-blue-600">Physics</span></td>
+                                <td class="p-4 border-l border-slate-200 bg-slate-100 text-center text-slate-400 text-sm"><i class="fa-solid fa-mug-hot"></i></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-orange-600">English</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-purple-600">Mathematics</span></td>
+                                <td class="p-4 border-l border-slate-200 bg-slate-100 text-center text-slate-400 text-sm"><i class="fa-solid fa-utensils"></i></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-green-600">Chemistry</span></td>
+                                <td class="p-4 border-l border-slate-200"><span class="font-medium text-slate-600">Value Edu.</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="mt-6 flex flex-wrap gap-4 justify-center text-sm">
+                <span class="flex items-center"><div class="w-3 h-3 rounded-full bg-blue-500 mr-2"></div> Physics</span>
+                <span class="flex items-center"><div class="w-3 h-3 rounded-full bg-green-500 mr-2"></div> Chemistry</span>
+                <span class="flex items-center"><div class="w-3 h-3 rounded-full bg-purple-500 mr-2"></div> Mathematics</span>
+                <span class="flex items-center"><div class="w-3 h-3 rounded-full bg-teal-500 mr-2"></div> Comp. Sc.</span>
+                <span class="flex items-center"><div class="w-3 h-3 rounded-full bg-orange-500 mr-2"></div> English</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Resources Section -->
+    <section id="resources" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Study Resources</h2>
+                    <div class="w-20 h-1.5 bg-primary rounded-full mb-4 md:mb-0"></div>
+                </div>
+                <p class="text-slate-500 max-w-md md:text-right">Access syllabus, chapter notes, assignments, and previous year question papers.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Physics -->
+                <div class="group relative rounded-2xl p-8 bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 hover:border-blue-300 hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300 overflow-hidden text-center cursor-pointer">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-100 rounded-bl-full opacity-50 transform group-hover:scale-110 transition-transform"></div>
+                    <div class="w-16 h-16 mx-auto bg-blue-500 text-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg shadow-blue-500/30 transform group-hover:-translate-y-2 transition-transform">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Physics</h3>
+                    <p class="text-slate-500 mb-6">Kinematics, Laws of Motion, Work Energy, Thermodynamics.</p>
+                    <div class="flex justify-center space-x-3">
+                        <button class="px-4 py-2 bg-white text-blue-600 rounded-lg shadow-sm border border-slate-200 hover:bg-blue-50 transition-colors text-sm font-medium">Notes</button>
+                        <button class="px-4 py-2 bg-white text-blue-600 rounded-lg shadow-sm border border-slate-200 hover:bg-blue-50 transition-colors text-sm font-medium">Syllabus</button>
+                    </div>
+                </div>
+
+                <!-- Chemistry -->
+                <div class="group relative rounded-2xl p-8 bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 hover:border-green-300 hover:shadow-2xl hover:shadow-green-500/20 transition-all duration-300 overflow-hidden text-center cursor-pointer">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-green-100 rounded-bl-full opacity-50 transform group-hover:scale-110 transition-transform"></div>
+                    <div class="w-16 h-16 mx-auto bg-green-500 text-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg shadow-green-500/30 transform group-hover:-translate-y-2 transition-transform">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Chemistry</h3>
+                    <p class="text-slate-500 mb-6">Structure of Atom, Periodic Table, Organic Chemistry.</p>
+                    <div class="flex justify-center space-x-3">
+                        <button class="px-4 py-2 bg-white text-green-600 rounded-lg shadow-sm border border-slate-200 hover:bg-green-50 transition-colors text-sm font-medium">Notes</button>
+                        <button class="px-4 py-2 bg-white text-green-600 rounded-lg shadow-sm border border-slate-200 hover:bg-green-50 transition-colors text-sm font-medium">Syllabus</button>
+                    </div>
+                </div>
+
+                <!-- Mathematics -->
+                <div class="group relative rounded-2xl p-8 bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 hover:border-purple-300 hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 overflow-hidden text-center cursor-pointer">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-purple-100 rounded-bl-full opacity-50 transform group-hover:scale-110 transition-transform"></div>
+                    <div class="w-16 h-16 mx-auto bg-purple-500 text-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg shadow-purple-500/30 transform group-hover:-translate-y-2 transition-transform">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Mathematics</h3>
+                    <p class="text-slate-500 mb-6">Sets, Functions, Trigonometry, Calculus, Statistics.</p>
+                    <div class="flex justify-center space-x-3">
+                        <button class="px-4 py-2 bg-white text-purple-600 rounded-lg shadow-sm border border-slate-200 hover:bg-purple-50 transition-colors text-sm font-medium">Notes</button>
+                        <button class="px-4 py-2 bg-white text-purple-600 rounded-lg shadow-sm border border-slate-200 hover:bg-purple-50 transition-colors text-sm font-medium">Syllabus</button>
+                    </div>
+                </div>
+
+                <!-- Computer Science -->
+                <div class="group relative rounded-2xl p-8 bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 hover:border-teal-300 hover:shadow-2xl hover:shadow-teal-500/20 transition-all duration-300 overflow-hidden text-center cursor-pointer">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-teal-100 rounded-bl-full opacity-50 transform group-hover:scale-110 transition-transform"></div>
+                    <div class="w-16 h-16 mx-auto bg-teal-500 text-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg shadow-teal-500/30 transform group-hover:-translate-y-2 transition-transform">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Computer Sc.</h3>
+                    <p class="text-slate-500 mb-6">Python Basics, Flow Control, Lists, Cyber Safety.</p>
+                    <div class="flex justify-center space-x-3">
+                        <button class="px-4 py-2 bg-white text-teal-600 rounded-lg shadow-sm border border-slate-200 hover:bg-teal-50 transition-colors text-sm font-medium">Notes</button>
+                        <button class="px-4 py-2 bg-white text-teal-600 rounded-lg shadow-sm border border-slate-200 hover:bg-teal-50 transition-colors text-sm font-medium">Syllabus</button>
+                    </div>
+                </div>
+
+                <!-- English -->
+                <div class="group relative rounded-2xl p-8 bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 hover:border-orange-300 hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-300 overflow-hidden text-center cursor-pointer">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-orange-100 rounded-bl-full opacity-50 transform group-hover:scale-110 transition-transform"></div>
+                    <div class="w-16 h-16 mx-auto bg-orange-500 text-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg shadow-orange-500/30 transform group-hover:-translate-y-2 transition-transform">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">English Core</h3>
+                    <p class="text-slate-500 mb-6">Hornbill, Snapshots, Writing Skills, Grammar.</p>
+                    <div class="flex justify-center space-x-3">
+                        <button class="px-4 py-2 bg-white text-orange-600 rounded-lg shadow-sm border border-slate-200 hover:bg-orange-50 transition-colors text-sm font-medium">Notes</button>
+                        <button class="px-4 py-2 bg-white text-orange-600 rounded-lg shadow-sm border border-slate-200 hover:bg-orange-50 transition-colors text-sm font-medium">Syllabus</button>
+                    </div>
+                </div>
+
+                <!-- Previous Year Papers -->
+                <div class="group relative rounded-2xl p-8 bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 hover:shadow-2xl hover:shadow-slate-900/50 transition-all duration-300 overflow-hidden text-center cursor-pointer flex flex-col justify-center">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-5 rounded-bl-full transform group-hover:scale-110 transition-transform"></div>
+                    <div class="w-16 h-16 mx-auto bg-slate-700 text-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg transform group-hover:-translate-y-2 transition-transform">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Sample Papers</h3>
+                    <p class="text-slate-400 mb-6">Practice with previous year question papers and official CBSE samples.</p>
+                    <button class="mx-auto w-max px-6 py-2.5 bg-white text-slate-900 rounded-full font-bold hover:bg-slate-200 transition-colors">Access Vault</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Placeholder) -->
+    <section id="gallery" class="py-20 bg-slate-50">
+         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Class Gallery</h2>
+                <div class="w-20 h-1.5 bg-secondary mx-auto rounded-full"></div>
+                <p class="text-slate-500 mt-4">Memories from the academic year.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="col-span-2 row-span-2 overflow-hidden rounded-2xl group cursor-pointer">
+                    <img src="https://placehold.co/800x600/f87171/ffffff?text=Sports+Day+2026" alt="Gallery" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl group cursor-pointer h-48 md:h-auto">
+                    <img src="https://placehold.co/400x300/34d399/ffffff?text=Science+Exhibition" alt="Gallery" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl group cursor-pointer h-48 md:h-auto">
+                    <img src="https://placehold.co/400x300/60a5fa/ffffff?text=Lab+Session" alt="Gallery" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl group cursor-pointer h-48 md:h-auto">
+                    <img src="https://placehold.co/400x300/a78bfa/ffffff?text=Teachers+Day" alt="Gallery" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl group cursor-pointer h-48 md:h-auto bg-primary flex items-center justify-center">
+                    <div class="text-center text-white p-4">
+                        <i class="fa-solid fa-camera text-4xl mb-2 opacity-80"></i>
+                        <p class="font-bold">View All 45+ Photos</p>
+                    </div>
+                </div>
+            </div>
+         </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t-4 border-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold mr-2">
+                            11
+                        </div>
+                        <span class="font-bold text-xl text-white">Class 11 Portal</span>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4">An unofficial hub created by students, for students. Helping you navigate the crucial Class 11 academic year with ease.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4 border-b border-slate-700 pb-2 inline-block">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://cbse.gov.in" target="_blank" class="hover:text-primary transition-colors flex items-center"><i class="fa-solid fa-external-link-alt mr-2 text-xs"></i> Official CBSE Website</a></li>
+                        <li><a href="https://ncert.nic.in" target="_blank" class="hover:text-primary transition-colors flex items-center"><i class="fa-solid fa-external-link-alt mr-2 text-xs"></i> NCERT E-Books</a></li>
+                        <li><a href="#timetable" class="hover:text-primary transition-colors">Class Timetable</a></li>
+                        <li><a href="#resources" class="hover:text-primary transition-colors">Study Material Downloads</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4 border-b border-slate-700 pb-2 inline-block">Class Reps (2026-27)</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center"><i class="fa-solid fa-user"></i></div>
+                            <div>
+                                <p class="text-white">Aarav Sharma</p>
+                                <p class="text-xs text-slate-500">Head Boy / CR</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center"><i class="fa-solid fa-user"></i></div>
+                            <div>
+                                <p class="text-white">Priya Patel</p>
+                                <p class="text-xs text-slate-500">Head Girl / CR</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2026 Class 11-A. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Designed with <i class="fa-solid fa-heart text-red-500 mx-1"></i> for the Class.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('py-2', 'py-0');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('py-0', 'py-2');
+            }
+        });
+
+        // Add smooth scrolling to all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
